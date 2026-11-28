@@ -74,6 +74,6 @@ dialog menu button[value=save]:hover { background: var(--accent); filter: bright
 .row.sel { background: color-mix(in srgb, var(--accent) 22%, transparent); }
 #rows { user-select: none; }
 
-.row[draggable=true], aside .item[draggable=true] { cursor: grab; }
-.row.dragging, aside .item.dragging { background: #3c4043; color: var(--muted); opacity: .75; cursor: grabbing; }
+.row[draggable=true] { cursor: grab; }
+.row.dragging, aside .item.dragging { background: #3c4043; color: var(--muted); opacity: .75; }
 .row.dragging a { color: inherit; }

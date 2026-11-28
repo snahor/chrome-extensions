@@ -156,7 +156,8 @@ treeEl.addEventListener('click', e => {
   setFolderFilter(folderId);
   if (item.parentElement.tagName === 'SUMMARY') {
     const d = item.closest('details');
-    d.open = e.offsetX < 16 ? !d.open : true;   // arrow toggles, label selects + opens
+    const arrowEnd = (+item.style.getPropertyValue('--d') || 0) * 16 + 8 + 12 + 4;   // indent + padding + arrow width + slack, same as the CSS
+    d.open = e.clientX - item.getBoundingClientRect().left < arrowEnd ? !d.open : true;   // arrow toggles, label selects + opens
   }
   if (q.value !== (history.state?.q ?? '')) history.pushState({ q: q.value }, '');   // so Back returns to the previous folder
   applyFilter();
