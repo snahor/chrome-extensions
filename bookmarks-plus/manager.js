@@ -79,11 +79,13 @@ function folderNode(f, depth) {
   const item = document.createElement('div');
   item.className = 'item';
   item.dataset.id = f.id;
+  item.style.setProperty('--d', depth);
   if (depth) item.draggable = true;          // top-level folders are Chrome's roots and can't move
   item.innerHTML = '<span></span><span class="n"></span>' + (depth ? '<button class="fmenu" title="More actions">⋮</button>' : '');
   item.firstChild.textContent = f.title;
   item.children[1].textContent = f.count;
   if (!f.children.length) { item.classList.add('leaf'); return item; }
+  item.classList.add('has-kids');
   const d = document.createElement('details');
   d.open = depth < 1 || openFolders.has(f.id);
   d.dataset.id = f.id;

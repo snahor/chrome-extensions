@@ -28,14 +28,13 @@ main { flex: 1; overflow: auto; }
 .layout { flex: 1; display: flex; min-height: 0; }
 .layout > section { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 aside { width: 256px; overflow: auto; padding: 4px 8px 4px 0; }
-aside details > summary { list-style: none; display: flex; align-items: center; padding-left: 4px; }
-aside details > summary > .item { flex: 1; min-width: 0; padding-left: 2px; }
+aside details > summary { list-style: none; display: block; }
 aside details > summary::-webkit-details-marker { display: none; }
-aside details > summary::before { content: "\25B8"; display: inline-block; width: 12px; flex: none; font-size: 10px; color: var(--muted); }
-aside details[open] > summary::before { content: "\25BE"; }
-aside .leaf { margin-left: 16px; }
-aside .kids { padding-left: 12px; }
-aside .item { display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px 0 4px; border-radius: 0 20px 20px 0; cursor: pointer; }
+aside .item { display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px 0 calc(var(--d, 0) * 16px + 8px); border-radius: 0 20px 20px 0; cursor: pointer; }
+aside .item::before { content: ""; flex: none; width: 12px; font-size: 10px; text-align: center; color: var(--muted); }
+aside .item.has-kids::before { content: "\25B8"; }
+aside details[open] > summary > .item::before { content: "\25BE"; }
+aside .item.sel::before { color: inherit; }
 aside .item:hover { background: var(--hover); }
 aside .item.drop { background: color-mix(in srgb, var(--accent) 35%, transparent); outline: 2px solid var(--accent); outline-offset: -2px; }
 aside .item.sel { background: var(--accent); color: var(--on-accent); font-weight: 500; }
