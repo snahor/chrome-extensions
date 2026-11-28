@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Bookmarks Plus</title>
+  <link rel="stylesheet" href="manager.css">
+</head>
+<body>
+  <header>
+    <h1>Bookmarks</h1>
+    <input id="q" type="search" autofocus spellcheck="false" autocomplete="off"
+           placeholder='Filter: domain:foo.com  -domain:bar.com  folder:python  after:2023-05  title:"hello world"  or plain text'>
+    <span id="count"></span>
+    <span id="bulk" hidden><span id="nsel"></span> <button id="delsel">Delete selected</button> <button id="clearsel">Clear</button></span>
+  </header>
+  <div class="layout">
+    <aside id="tree"></aside>
+    <section>
+      <div class="row head">
+        <button data-sort="title">Title</button>
+        <button data-sort="host">Domain</button>
+        <button data-sort="path">Folder</button>
+        <button data-sort="added">Added</button>
+        <span></span>
+      </div>
+      <main id="viewport"><div id="spacer"><div id="rows"></div></div></main>
+    </section>
+  </div>
+  <div id="menu" hidden><button data-act="edit">Edit</button><button data-act="del">Delete</button></div>
+  <dialog id="edit">
+    <form method="dialog">
+      <label>Title <input name="title"></label>
+      <label>URL <input name="url" type="url" required></label>
+      <label>Folder <select name="folder"></select></label>
+      <menu><button value="cancel" formnovalidate>Cancel</button><button value="save">Save</button></menu>
+    </form>
+  </dialog>
+  <script type="module" src="manager.js"></script>
+</body>
+</html>

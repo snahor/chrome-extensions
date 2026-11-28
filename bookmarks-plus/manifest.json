@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "Bookmarks Plus",
+  "version": "0.1.0",
+  "description": "A faster bookmarks manager with creation dates and devtools-style filters.",
+  "permissions": ["bookmarks", "favicon"],
+  "incognito": "split",
+  "chrome_url_overrides": { "bookmarks": "manager.html" }
+}
